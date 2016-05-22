@@ -2,6 +2,7 @@
 1. Recompile `btusb.c` with the patch and generate the `btusb.ko` file (this is what you actually need).
 2. Copy the `btusb.ko` file in `/lib/modules/$(uname -r)/kernel/drivers/bluetooth`
 3. Restart bluetooth
+
 ##Steps:
 
 ###Get the kernel source code ready for the patch:
@@ -94,4 +95,4 @@ sudo cp drivers/bluetooth/btusb.ko /lib/modules/$(uname -r)/kernel/drivers/bluet
 sudo service bluetooth start
 ```
 
-This patch is bein discussed in https://github.com/neurobin/MT7630E/issues/6
+This patch is being discussed in https://github.com/neurobin/MT7630E/issues/6
