@@ -64,13 +64,13 @@ Open this file and apply the following patch (from [sipertruk](https://github.co
 Therefore, you should do:
 
 ```c
-#define BTUSB_REALTEK		0x20000
-#define BTUSB_BCM2045		0x40000
-#define BTUSB_IFNUM_2		0x80000
-#define BTUSB_MEDIATEK          0x100000
+#define BTUSB_REALTEK          0x20000
+#define BTUSB_BCM2045          0x40000
+#define BTUSB_IFNUM_2          0x80000
+#define BTUSB_MEDIATEK         0x100000
 ```
 
-**And also remember that these values (0x80000, 0x100000) are not random.**
+**And also remember that these values (`0x80000`, `0x100000`) are not random.**
 
 It may be a bit difficult for you to understand what's going on with these values if you don't know about hex and binary and hex-binary conversion and how bitwise operation works in C. But I am going to show you a easy way how you can make this work correctly:
 
