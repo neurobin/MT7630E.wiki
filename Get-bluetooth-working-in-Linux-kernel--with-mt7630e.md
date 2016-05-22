@@ -53,9 +53,12 @@ Open this file and apply the following patch (from [sipertruk](https://github.co
  	if (id->driver_info & BTUSB_INTEL_BOOT)
  		set_bit(HCI_QUIRK_RAW_DEVICE, &hdev->quirks);
 ```
-**Note:**
+**Notes:**
 
-`#define BTUSB_MEDIATEK		0x40000` may defer flavour to flavour. If there is already an entry for `0x40000`, then don't add it with the same value, and do not replace the existing `#define` with this one to get the same as the patch, instead change it to a value that is unique. For example, In xubuntu 16.04 LTS there already exists:
+**Do not** rely on line numbers. Line numbers are different for different kernel versions and flavour. Make the line number an optional parameter to look for the preceding or following lines. Use a text editor to search exact lines then look at line numbers, if it is close enough then it's the place where you add your patch.
+
+
+**`#define BTUSB_MEDIATEK		0x40000` may defer flavour to flavour**. If there is already an entry for `0x40000`, then don't add it with the same value, and do not replace the existing `#define` with this one to get the same as the patch, instead change it to a value that is unique. For example, In xubuntu 16.04 LTS there already exists:
 
 ```c
 #define BTUSB_REALTEK		0x20000
