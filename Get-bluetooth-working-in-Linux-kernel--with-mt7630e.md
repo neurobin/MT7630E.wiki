@@ -55,7 +55,7 @@ Open this file and apply the following patch (from [sipertruk](https://github.co
 ```
 ### Notes:
 
-### Device id:
+#### Device id:
 
 You can get the device id by running `lsusb |grep -i mediatek`, then change `USB_DEVICE(0x0e8d, 0x763f)` accordingly in the above patch.
 
