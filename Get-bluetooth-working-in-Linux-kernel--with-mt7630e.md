@@ -1,11 +1,11 @@
-##What you need to do:
+## What you need to do:
 1. Recompile `btusb.c` with the patch and generate the `btusb.ko` file (this is what you actually need).
 2. Copy the `btusb.ko` file in `/lib/modules/$(uname -r)/kernel/drivers/bluetooth`
 3. Restart bluetooth
 
-##Steps:
+## Steps:
 
-###Get the kernel source code ready for the patch:
+### Get the kernel source code ready for the patch:
 
 ```sh
 sudo service bluetooth stop #Stop the bluetooth
@@ -18,7 +18,7 @@ cp "/boot/config-$(uname -r)" .config
 cp "/usr/src/linux-headers-$(uname -r)/Module.symvers" .
 ```
 
-##Apply the patch:
+## Apply the patch:
 Inside the linux kernel source this is where this file resides: `drivers/bluetooth/btusb.c `
 Open this file and apply the following patch (from [sipertruk](https://github.com/sipertruk) [comment](https://github.com/neurobin/MT7630E/issues/6#issuecomment-196055865)):
 
@@ -53,12 +53,16 @@ Open this file and apply the following patch (from [sipertruk](https://github.co
  	if (id->driver_info & BTUSB_INTEL_BOOT)
  		set_bit(HCI_QUIRK_RAW_DEVICE, &hdev->quirks);
 ```
-###Notes:
+### Notes:
 
-####Line number:
+### Device id:
+
+You can get the device id by running `lsusb |grep -i mediatek`, then change `USB_DEVICE(0x0e8d, 0x763f)` accordingly in the above patch.
+
+#### Line number:
 **Do not** rely on line numbers. Line numbers are different for different kernel versions and flavour. Make the line number an optional parameter to look for the preceding or following lines. Use a text editor to search exact lines then look at line numbers, if it is close enough then it's the place where you add your patch.
 
-####\#define BTUSB_MEDIATEK
+#### \#define BTUSB_MEDIATEK
 **`#define BTUSB_MEDIATEK		0x40000` may defer flavour to flavour**. If there is already an entry for `0x40000`, then don't add it with the same value, and do not replace the existing `#define` with this one to get the same as the patch, instead change it to a value that is unique. For example, In xubuntu 16.04 LTS there already exists:
 
 ```c
@@ -88,7 +92,7 @@ Examples,
 2. For a sequence `0x00001, 0x00002, 0x00004, 0x00008` the next is `0x00010`
 
 
-###Finally build the module:
+### Finally build the module:
 
 ```sh
 make prepare
