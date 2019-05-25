@@ -1,3 +1,5 @@
+## For kernel 4.15.X, this answer works: (https://askubuntu.com/a/1043219)[https://askubuntu.com/a/1043219]
+
 ## What you need to do:
 1. Recompile `btusb.c` with the patch and generate the `btusb.ko` file (this is what you actually need).
 2. Copy the `btusb.ko` file in `/lib/modules/$(uname -r)/kernel/drivers/bluetooth`
